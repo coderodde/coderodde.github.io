@@ -1170,111 +1170,6 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
             </p>
         </article>
         
-        <a href="#nvol"><h2 id="nvol">Calculating volumes of $n$-dimensional balls</h2></a>
-        <article>
-            <p>In this post, we will calculate a recursive formula for volumes of $n$-dimensional balls. 
-            Each $n$-dimensional ball $B_n$ is a set of points $\{(x_1, x_2, \ldots, x_{n - 1}, t)\}$ such that
-            $$
-            \sum_{i = 1}^{n - 1} x_i^2 + t^2 \leq R^2,
-            $$
-            where $R$ is the actual radius of $B_n$. Next, we subtract $t^2$ from above obtaining
-            $$
-            \sum_{i = 1}^{n - 1} x_i^2 \leq R^2 - t^2 = R^2(t).
-            $$
-            For an $n$-dimensional ball, we denote its volume by $V_n$. Clearly, $V_1 = 2R$.
-            What comes to higher dimensions, we have a recurrence
-            $$
-            V_n = \int_{-R}^R V_{n - 1}(t) \; \mathrm{d}t.
-            $$
-            Now, we proceed to evaluating the $V_n$:
-            $$
-            \begin{aligned}
-                V_n &= \int_{-R}^R V_{(n - 1)}(t) \; \mathrm{d}t \\
-                    &= \int_{-R}^R R^{(n - 1)}(t) \; \mathrm{d}t \\
-                    &= \int_{-R}^R \Bigg[ \sqrt{R^2 - t^2} \Bigg]^{(n - 1)}\; \mathrm{d}t.
-            \end{aligned}
-            $$
-            Next, we set $t = R \cos(u)$, which implies that
-            $$
-            \frac{\mathrm{d}t}{\mathrm{d}u} = -R \sin(u),
-            $$
-            and so $\mathrm{d}t = -R \sin(u) \; \mathrm{d}u.$
-            Now, we need to adapt the integration bounds from $t$ to $u$. To this end, we see that $R = R \cos(0)$ and $-R = R \cos(\pi)$, and so we have
-            $$
-            \begin{aligned} 
-                V_n &= \int_\pi^{0} \Bigg[\sqrt{R^2 - R^2 \cos^2 (u)} \Bigg]^{(n - 1)} (-R \sin(u))   \; \mathrm{d}u \\
-                    &= \int_0^{\pi} R^{(n - 1)} \Bigg[ \sqrt{1 - \cos^2(u)} \Bigg]^{(n - 1)} R \sin(u) \; \mathrm{d}u \\
-                    &= R^n \int_0^{\pi} \Bigg[ \sqrt{\sin^2(u)} \Bigg]^{(n - 1)} \sin(u)                 \; \mathrm{d}u \\
-                    &= R^n \int_0^{\pi} \sin^{(n - 1)}(u) \sin(u)                        \; \mathrm{d}u \\
-                    &= R^n \int_0^{\pi} \sin^n(u)                                        \; \mathrm{d}u \\
-                    &= R^n \underbrace{\int_0^{\pi} \sin^n(x) \; \mathrm{d}x}_{I_n}.
-            \end{aligned}
-            $$
-            From <a href="https://steemit.com/steemiteducation/@masterwu/reduction-formula">this page</a>, we know that
-            $$
-            \int \sin^n(x) \; \mathrm{d}x = -\frac{1}{n}\sin^{(n - 1)}(x) \cos(x) +\frac{(n - 1)}{n} \int \sin^{(n - 2)}(x) \; \mathrm{d}x. 
-            $$
-            Now, we have
-            $$
-            \int_0^\pi \sin^n(x) \; \mathrm{d}x = \underbrace{\Bigg[ -\frac{1}{n} \sin^{(n - 1)}(x) \cos(x) \Bigg]_{x = 0}^{x = \pi}}_{A} + \frac{(n - 1)}{n} \int_0^\pi \sin^{(n - 2)}(x) \mathrm{d}x.
-            $$
-            
-            Since $\sin^{(n - 1)}(0) = \sin^{(n - 1)}(\pi) = 0,$
-            we must have that $A = 0$, and so
-            $$
-            I_n = \int_0^\pi \sin^n(x) \; \mathrm{d}x = \frac{(n - 1)}{n} \int_0^\pi \sin^{(n - 2)}(x) \; \mathrm{d}x = \frac{(n - 1)}{n} I_{n - 2}.
-            $$
-            Now, the two base cases are $I_1 = 2$ and $I_2 = \pi / 2$. The first ten volumes are:
-$$
-\begin{aligned}
-V_{  1} &= 2 R \\ % n = 1
-V_{  2} &= \pi R^2 \\ % n = 2
-V_{  3} &= \frac{4 \pi R^3}{3} \\ % n = 3
-V_{  4} &= \frac{\pi^2 R^4}{2} \\ % n = 4
-V_{  5} &= \frac{8 \pi^2 R^5}{15} \\ % n = 5
-V_{  6} &= \frac{\pi^3 R^6}{6} \\ % n = 6
-V_{  7} &= \frac{16 \pi^3 R^7}{105} \\ % n = 7
-V_{  8} &= \frac{\pi^4 R^8}{24} \\ % n = 8
-V_{  9} &= \frac{32 \pi^4 R^9}{945} \\ % n = 9
-V_{ 10} &= \frac{\pi^5 R^{10}}{120} \\ % n = 10
-\end{aligned}
-$$
-            </p>
-            
-            <p>
-            Concluding the math, we see that $V_n = I_n R^n$. The Java program used for generating the volumes follows:
-            <script src="https://gist.github.com/coderodde/47e308e403a52ffccb179c03c70fae61.js?file=NdimensionalBallVolumes.java"></script>
-            </p>
-        </article>
-        
-        <a href="#nvolformula"><h2 id="nvol">Closed forms for volumes of $n$-dimensional balls</h2></a>
-        <article>
-          <p>In this post, I will derive a closed form for the volume of an $n$-dimensional ball, $V_n$. We conjecture that such closed form is given by 
-          $$
-          V_n = \begin{cases}
-            \frac{2^{(n + 1) / 2} \pi^{(n - 1) / 2} R^n}{\prod_{i = 1}^{(n - 1) / 2}(1 + 2i)} & \text{if $n$ is odd,} \\
-            \phantom{hello} & \\
-            \frac{\pi^{n / 2} R^n}{(n / 2)!} & \text{if $n$ is even.}
-          \end{cases}
-          $$
-          </p>
-          <p>
-          Next, assume that $n$ is odd. Let us mark 
-          $$
-          A_n = \frac{2^{(n + 1) / 2} \pi^{(n - 1) / 2}}{\prod_{i = 1}^{(n - 1) / 2}(1 + 2i)} .
-          $$
-          Now we have:
-          $$
-          \begin{aligned}
-              V_{n + 2} &= A_n \int_{-R}^R \int_{-R}^R V_n(t) \; \mathrm{d}t \; \mathrm{d}t \\
-                        &= A_n \int_{-R}^R \int_{-R}^R R^n(t) \; \mathrm{d}t \; \mathrm{d}t \\
-                        &= A_n \int_{-R}^R \int_{-R}^R \Bigg[ \sqrt{R^2 - t^2} \Bigg]^n \; \mathrm{d}t \; \mathrm{d}t \\
-                        &= A_n \int_{-R}^R \int_{-R}^R (R^2 - t^2)^{(n - 1) / 2} \sqrt{R^2 - t^2} \; \mathrm{d}t \; \mathrm{d}t
-          \end{aligned}
-          $$
-          </p>
-        </article>
-        
         <a href="#kingsprop"><h2 id="kingsprop">Proving King's property in integral calculus</h2></a>
         <article>
           <p>
@@ -1340,6 +1235,65 @@ $$
           <p>
           The link to the source code is <a href="https://gist.github.com/coderodde/7300fcafd69f3ce1f97c2a86600c03ac">here</a>.
           </p>
+        </article>
+        
+        <a href="#nangles"><h2 id="nangles">Calculating interior and exterior angles of $n$-polygons</h2></a>
+        <article>
+        <p>
+        This time, we will calculate the sums of <i>interior</i> angles (represented by the blue arcs in the <a href="#fig1">Figure 1</a>) and <i>exterior</i> angles (represented by the orange arcs in the aforementioned figure) of a given $n$-polygon. The sum of interior angles of $n$-polygons will be denoted by $I_n$, and the sum of exterior angles by $E_n$.
+        
+        <figure style="text-align: center;">
+            <img id="fig1" src="5polygon.svg" alt="An irregular pentagon"/>
+            <figcaption>
+                <b>Figure 1.</b> An irregular pentagon.
+            </figcaption>
+        </figure>
+        </p>
+        
+        <p>
+        Now, we need to prove that the sum of all inner angles in a triangle ($I_3$) is 180&deg;.
+        
+        <figure style="text-align: center;">
+            <img id="fig2" src="triangle_proof.svg" alt="A visual proof that the sum of all inner angles in a triangle is 180 degrees."/>
+            <figcaption>
+                <b>Figure 2.</b> A visual proof that the sum of inner angles in a triangle is 180&deg;.
+            </figcaption>
+        </figure>
+        </p>
+        
+        <p>
+        At this point, we claim that
+        $$
+        I_n = 180^\circ (n - 2).
+        $$
+        The base case, $I_3 = 180^\circ$, was visually proved in <a href="#fig2">Figure 2.</a> What comes to induction hypothesis, assume that for some integer $k \geq 3$, the sum of the interior angles of every simple $k$-polygon is
+        $$
+        I_k = 180^\circ (k - 2).
+        $$
+        Finally, by inductive step from $k$ to $k + 1$, we consider an arbitrary $(k + 1)$-polygon. Draw an internal diagonal that partitions the polygon into a $k$-polygon and a triangle.
+        </p>
+        <p>
+        The diagonal splits two interior angles without changing their combined magnitude. Therefore, the sum of the interior angles of the original polygon equals the sum of the interior angles of the two resulting polygons.
+        </p>
+        <p>
+        By the induction hypothesis,
+        \begin{aligned}
+        I_{k + 1} &= I_k + I_3 \\
+                  &= 180^\circ (k - 2) + 180^\circ \\
+                  &= 180^\circ (k - 1) \\
+                  &= 180^\circ ((k + 1) - 2).
+        \end{aligned}
+        Thus, the inductive step holds.
+        </p>
+        
+        <p>
+        What comes to the sum of exterior angles of an $n$-polygon, we can express it using $I_n$:
+        \begin{aligned}
+        O_n &= 360^\circ n - I_n \\
+            &= 360^\circ n - (180^\circ n - 360^\circ) \\
+            &= 180^\circ n + 360^\circ.
+        \end{aligned}
+        </p>
         </article>
     </body>
 </html>

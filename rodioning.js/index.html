@@ -38,6 +38,10 @@
                         case '>':
                             newChrs += "&gt;";
                             break;
+                            
+                        case '&':
+                            newChrs += "&amp;";
+                            break;
 
                         default:
                             newChrs += ch;
@@ -69,7 +73,7 @@
                     loadProgramTextToTerminalImpl(fileNameList[i]);
                 }
 
-                return document.documentElement.clientHeight;
+                return document.scrollingElement.scrollHeight;
             }
 
             async function startScrolling(h) {
@@ -91,7 +95,7 @@
                 await new Promise(resolve => setTimeout(resolve, ms));
             }
 
-            const h =loadProgramTextToTerminal();
+            const h = loadProgramTextToTerminal();
             startScrolling(h);
         </script>
     </body>
