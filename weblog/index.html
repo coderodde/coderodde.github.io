@@ -1297,7 +1297,7 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         </p>
         </article>
         
-        <a href="#div2d"><h2 id="div2d">An example of Gauss's divergence theorem in two dimensions</h2></a>
+        <a href="#gauss2d"><h2 id="gauss2d">An example of Gauss's divergence theorem in two dimensions</h2></a>
         <article>
         
         <p>
@@ -1320,7 +1320,7 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         </p>
         
         <p>
-        Now, let $P(x, y) = xy^2$ and $Q(x, y) = x^2y$. Thus, have
+        Now, let $P(x, y) = xy^2$ and $Q(x, y) = x^2y$. Thus, we have
         $$
         \begin{aligned}
         \nabla \cdot \vec{\mathbf{F}}(x, y) &= \frac{\partial P(x, y)}{\partial x}  +\frac{\partial Q(x, y)}{\partial y} \\
@@ -1346,9 +1346,9 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         $$
         \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds.
         $$
-        Let split the boundary of $A$ into four unit square sides $C_1 \cup  C_2 \cup C_3 \cup C_4 = \partial A$.
+        Let us split the boundary of $A$ into four unit square sides $C_1 \cup  C_2 \cup C_3 \cup C_4 = \partial A$.
         <figure style="text-align: center;">
-            <img id="fig_gauss1" src="unit-square-with-normals.svg" alt="The boundary of the unit square in the first quandrant."/>
+            <img id="fig_gauss1" src="unit-square-with-normals.svg" alt="The boundary of the unit square in the first quadrant."/>
             
             <figcaption>
                 <b>Figure 1.</b> The boundary of the unit square in the first quandrant.
@@ -1356,6 +1356,63 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         </figure>
         
         </p>
+        <p>
+        We now need to calculate the sum
+        $$
+        \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds = \sum_{i = 1}^4 \int_{C_i} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_i \, ds.
+        $$
+        First, we consider the integral on $C_1 = \{(x, 1) \colon x \in [0, 1]\}$. We have 
+        $$
+        \vec{\mathbf{n}}_1 = \begin{bmatrix}
+            0 \\ 
+            1
+            \end{bmatrix}
+        $$ and 
+        $$
+        \vec{\mathbf{r}}_1(t) = \begin{bmatrix} t \\ 1 \end{bmatrix}, 
+        \; t \in [0, 1],
+        $$
+        is the parametrization of $C_1$. We have
+        $$
+        \vec{\mathbf{r}}_1^\prime(t) = \begin{bmatrix}
+            1 \\ 0
+        \end{bmatrix}.
+        $$
+        Now, 
+        $$
+        \begin{aligned}
+        ds &= \Vert \vec{\mathbf{r}}_1^\prime (t) \Vert \, dt \\
+           &= \sqrt{1^2 + 0^2} \, dt \\
+           &= dt.
+        \end{aligned}
+        $$
+        We have
+        $$
+        \begin{aligned}
+            \vec{\mathbf{F}}(\vec{\mathbf{r}}_1(t)) &= \vec{\mathbf{F}}(t, 1) \\
+            &= \begin{bmatrix}
+                t \cdot 1^2 \\
+                t^2 \cdot 1
+               \end{bmatrix} \\
+            &= \begin{bmatrix}
+                t \\
+                t^2
+               \end{bmatrix}
+        \end{aligned}
+        $$
+        Consequently, we obtain
+        $$
+        \vec{\mathbf{F}}(\vec{\mathbf{r}}_1(t)) \cdot \vec{\mathbf{n}}_1 = \begin{bmatrix} t \\ t^2 \end{bmatrix}  \cdot \begin{bmatrix} 0 \\ 1\end{bmatrix} = t^2.
+        $$
+        </p>
+        Finally,
+        $$
+        \begin{aligned}
+            \int_{C_1} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_1 \, ds &= \int_0^1 \vec{\mathbf{F}}(\vec{\mathbf{r}}_1(t)) \cdot \vec{\mathbf{n}}_1 \Vert \vec{\mathbf{r}}_1^\prime (t) \Vert \, dt \\
+        &= \int_0^1 t^2 \cdot 1 \, dt \\
+        &= \frac{1}{3}.
+        \end{aligned}
+        $$
         </article>
     </body>
 </html>
