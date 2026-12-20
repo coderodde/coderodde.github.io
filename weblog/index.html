@@ -1237,7 +1237,7 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
           </p>
         </article>
         
-        <a href="#nangles"><h2 id="nangles">Calculating interior and exterior angles of $n$-polygons</h2></a>
+        <a href="#nangles"><h2 id="nangles">Calculating the sums of interior and exterior angles of $n$-polygons</h2></a>
         <article>
         <p>
         This time, we will calculate the sums of <i>interior</i> angles (represented by the blue arcs in the <a href="#fig1">Figure 1</a>) and <i>exterior</i> angles (represented by the orange arcs in the aforementioned figure) of a given $n$-polygon. The sum of interior angles of $n$-polygons will be denoted by $I_n$, and the sum of exterior angles by $E_n$.
@@ -1289,10 +1289,72 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         <p>
         What comes to the sum of exterior angles of an $n$-polygon, we can express it using $I_n$:
         \begin{aligned}
-        O_n &= 360^\circ n - I_n \\
+        E_n &= 360^\circ n - I_n \\
             &= 360^\circ n - (180^\circ n - 360^\circ) \\
-            &= 180^\circ n + 360^\circ.
+            &= 180^\circ n + 360^\circ. \\
+            &= 180^\circ (n + 2).
         \end{aligned}
+        </p>
+        </article>
+        
+        <a href="#div2d"><h2 id="div2d">An example of Gauss's divergence theorem in two dimensions</h2></a>
+        <article>
+        
+        <p>
+        In this post, we will show <i><b>Gauss's divergence theorem</b></i> in two dimensions. Let the vector field 
+        $$
+        \vec{\mathbf{F}}(x, y) = \begin{bmatrix}
+            P(x, y) \\
+            Q(x, y)
+        \end{bmatrix} 
+        $$
+        be given. Also, we have the nabla operator
+        $$
+         \nabla = \Bigg( \frac{\partial}{\partial x}, \frac{\partial}{\partial y}\Bigg).   
+        $$
+        Now, the theorem states that
+        $$
+        \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA = \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds,
+        $$
+        where $A \subseteq \mathbb{R}^2$ is a bounded region with a piecewise smooth boundary $\partial A$. Here, we set $A = [0, 1]^2$ (a unit square in the first quadrant). $\vec{\mathbf{n}}$ is the outward-pointing unit normal vector and $ds$ is the differential arc length. $\vec{\mathbf{F}}$ is continuously differentiable on an open neighborhood of $A$.
+        </p>
+        
+        <p>
+        Now, let $P(x, y) = xy^2$ and $Q(x, y) = x^2y$. Thus, have
+        $$
+        \begin{aligned}
+        \nabla \cdot \vec{\mathbf{F}}(x, y) &= \frac{\partial P(x, y)}{\partial x}  +\frac{\partial Q(x, y)}{\partial y} \\
+               &= \frac{\partial \, xy^2}{\partial x}  + \frac{\partial \, x^2y}{\partial y} \\
+               &= y^2 + x^2.
+        \end{aligned}
+        $$
+        Finally, we have
+        $$
+        \begin{aligned}
+            \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA &= \iint_{[0, 1]^2} (y^2 + x^2) dx\, dy \\
+            &= \int_0^1 \Bigg[ \int_0^1 (y^2 + x^2) \, dx \Bigg] \, dy \\
+            &= \int_0^1 \Bigg[ y^2 x  + \frac{x^3}{3} \Bigg]_{x = 0}^{x = 1} dy \\
+            &= \int_0^1 y^2 + \frac{1}{3} \, dy \\
+            &= \Bigg[ \frac{y^3}{3} + \frac{y}{3} \Bigg]_{y = 0}^{y = 1} \\
+            &= \frac{2}{3}.
+        \end{aligned}
+        $$
+        </p>
+        
+        <p>
+        Next, we need to calculate the 
+        $$
+        \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds.
+        $$
+        Let split the boundary of $A$ into four unit square sides $C_1 \cup  C_2 \cup C_3 \cup C_4 = \partial A$.
+        <figure style="text-align: center;">
+            <img id="fig_gauss1" src="unit-square-with-normals.svg" alt="The boundary of the unit square in the first quandrant."/>
+            
+            <figcaption>
+                <b>Figure 1.</b> The boundary of the unit square in the first quandrant.
+            </figcaption>
+        </figure>
+        
         </p>
         </article>
     </body>

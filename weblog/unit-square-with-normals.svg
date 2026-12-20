@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><marker id="axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#333"/></marker><marker id="normal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b42318"/></marker><g id="vec"><path d="M0 0 H17 M12 -4 L17 0 L12 4" fill="none" stroke="#b42318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
+<rect width="800" height="600" fill="white"/>
+<g stroke="#333" stroke-width="1.5" marker-end="url(#axis)"><path d="M130 430 H735"/><path d="M260 535 V45"/></g>
+<rect x="260" y="150" width="280" height="280" fill="#eaf2fb" stroke="#174e85" stroke-width="3"/>
+<g stroke="#b42318" stroke-width="2.5" marker-end="url(#normal)"><path d="M400 150 V78"/><path d="M540 290 H612"/><path d="M400 430 V502"/><path d="M260 290 H188"/></g>
+<g font-family="serif" font-size="27" fill="#174e85" text-anchor="middle" font-style="italic"><text x="400" y="184">C₁</text><text x="510" y="299">C₂</text><text x="400" y="416">C₃</text><text x="290" y="299">C₄</text><text x="400" y="301" font-size="34">A</text></g>
+<g font-family="serif" font-size="24" fill="#b42318">
+<g transform="translate(343 59)"><text><tspan font-weight="bold">n</tspan>₁ = (0, 1)</text><use href="#vec" x="-1" y="-21"/></g>
+<g transform="translate(625 279)"><text><tspan font-weight="bold">n</tspan>₂ = (1, 0)</text><use href="#vec" x="-1" y="-21"/></g>
+<g transform="translate(337 539)"><text><tspan font-weight="bold">n</tspan>₃ = (0, −1)</text><use href="#vec" x="-1" y="-21"/></g>
+<g transform="translate(39 279)"><text><tspan font-weight="bold">n</tspan>₄ = (−1, 0)</text><use href="#vec" x="-1" y="-21"/></g>
+</g>
+<g font-family="serif" font-size="23" fill="#222"><text x="250" y="455" text-anchor="end">(0, 0)</text><text x="540" y="455" text-anchor="middle">(1, 0)</text><text x="250" y="140" text-anchor="end">(0, 1)</text><text x="550" y="140">(1, 1)</text><text x="747" y="438" font-style="italic">x</text><text x="248" y="36" font-style="italic">y</text></g>
+</svg>
