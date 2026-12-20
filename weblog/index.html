@@ -1334,7 +1334,7 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
             \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA &= \iint_{[0, 1]^2} (y^2 + x^2) dx\, dy \\
             &= \int_0^1 \Bigg[ \int_0^1 (y^2 + x^2) \, dx \Bigg] \, dy \\
             &= \int_0^1 \Bigg[ y^2 x  + \frac{x^3}{3} \Bigg]_{x = 0}^{x = 1} dy \\
-            &= \int_0^1 y^2 + \frac{1}{3} \, dy \\
+            &= \int_0^1 \Bigg( y^2 + \frac{1}{3} \Bigg) \, dy \\
             &= \Bigg[ \frac{y^3}{3} + \frac{y}{3} \Bigg]_{y = 0}^{y = 1} \\
             &= \frac{2}{3}.
         \end{aligned}
@@ -1413,6 +1413,100 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
         &= \frac{1}{3}.
         \end{aligned}
         $$
+        </p>
+        
+        <p>
+        Next, we calculate the flux integral over $C_2 = \{ (1, y) \colon y \in [0, 1]\}$, which is parameterized by 
+        $$
+        \vec{\mathbf{r}}_2(t) = \begin{bmatrix}
+            1 \\
+            t
+        \end{bmatrix}.
+        $$
+        Now,
+        $$
+        \vec{\mathbf{r}}_2^\prime(t) = \begin{bmatrix}
+            0 \\
+            1
+        \end{bmatrix}.
+        $$
+        We can see that $\Vert \vec{\mathbf{r}}_2^\prime(t) \Vert = 1$, and, so, $ds = \Vert\vec{\mathbf{r}}_2^\prime(t) \Vert\, dt = dt.$ Now, we need to calculate
+        $$
+        \begin{aligned}
+            \vec{\mathbf{F}}(\vec{\mathbf{r}}_2(t)) &= \vec{\mathbf{F}}(1, t) \\
+               &= \begin{bmatrix}
+                   1 \cdot t^2 \\
+                   1^2 \cdot t
+               \end{bmatrix}
+        \end{aligned},
+        $$
+        which leads to
+        $$
+        \begin{aligned}
+        \vec{\mathbf{F}}(\vec{\mathbf{r}}_2(t)) \cdot \vec{\mathbf{n}}_2 &= \begin{bmatrix} t^2 \\ t\end{bmatrix} \cdot \begin{bmatrix} 1 \\ 0 \end{bmatrix} \\
+        &= t^2.
+        \end{aligned}
+        $$
+        As we can see, the flux integral over $C_2$ equals the flux integral over $C_1$ since both the integrand and the integration range are identical, and, thus, 
+        $$
+        \sum_{i = 1}^2 \int_{C_i} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_i \, ds = \frac{2}{3}.
+        $$
+        Lastly, we need to prove that
+        $$
+        \int_{C_3} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_3 \, ds = \int_{C_4} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_4 \, ds = 0. 
+        $$
+        </p>
+        Next, we proceed to proving 
+        $$
+        \int_{C_3} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_3 \, ds = 0.
+        $$
+        We are given $C_3 = \{ (x, 0) \colon x \in [0, 1] \},$ which is parameterized by 
+        $$
+        \vec{\mathbf{r}}_3(t) = \begin{bmatrix}
+            t \\
+            0
+        \end{bmatrix},
+        $$
+        which implies 
+        $$
+        \vec{\mathbf{r}}_3^\prime(t) = \begin{bmatrix}
+            1 \\
+            0
+        \end{bmatrix}.
+        $$
+        Clearly, $\Vert \vec{\mathbf{r}}_3^\prime(t) \Vert = 1,$ and, so, $ds = dt$. Now, 
+        $$
+        \vec{\mathbf{F}}(\vec{\mathbf{r}}_3(t)) = \vec{\mathbf{F}}(t, 0) = \begin{bmatrix} t \cdot 0^2 \\ t^2 \cdot 0 \end{bmatrix} = \vec{\mathbf{0}}.
+        $$
+        As we can see, one of the vectors is a zero vector and so it must be that 
+        $$
+        \int_{C_3} \vec{\mathbf{F}}(\vec{\mathbf{r}}_3(t)) \cdot \vec{\mathbf{n}}_3 \, ds = 0.
+        $$
+        Finally, we conclude the post with flux integration over $C_4 = \{ (0, y) \colon y \in [0, 1] \},$ which is parameterized by
+        $$
+        \vec{\mathbf{r}}_4(t) = \begin{bmatrix}
+            0 \\
+            t
+        \end{bmatrix}.
+        $$
+        The above parameterization has a derivative
+        $$
+        \vec{\mathbf{r}}_4^\prime(t) = 
+        \begin{bmatrix}
+            0 \\
+            1
+        \end{bmatrix}.
+        $$
+        Now, let plug in the parameterization to the vector field:
+        $$
+        \vec{\mathbf{F}}(\vec{\mathbf{r}}_4(t)) = \vec{\mathbf{F}}(0, t) = \begin{bmatrix} 0 \cdot t^2 \\ 0^2 \cdot t    
+        \end{ bmatrix} = \vec{0},
+        $$
+        which implies that also  
+        $$
+        \int_{C_4} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_4, \, ds = \vec{\mathbf{0}}
+        $$
+        and, so, the above completes the example.
         </article>
     </body>
 </html>
