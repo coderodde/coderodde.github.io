@@ -22,8 +22,9 @@
                 
                 <div align="center">
                     <ul id="ul-link-list">
-                        <li><h2><a href="./gauss2d/index.html">An example of Gauss's divergence theorem in two dimensions</a></h2></li>
+                        <li><h2><a href="./tdbayes/index.html">Time dependent Bayes formula</a></h2></li>
                         <li><h2><a href="./nangles/index.html">Calculating the sums of interior and exterior angles of $n$-polygons</a></h2></li>
+                        <li><h2><a href="./gauss2d/index.html">An example of Gauss's divergence theorem in two dimensions</a></h2></li>
                     </ul>
                 </div>
             </div>
@@ -1103,107 +1104,6 @@ span.linenos.special { color: #3c4354; background-color: #ffffc0; padding-left: 
           </p>
         </article>
         
-        <a href="#tdbayes"><h2 id="tdbayes">Time dependent Bayes formula</h2></a>
-        <article>
-          <p>
-          My friend mathematician told me that he had an idea of parametrizing the Bayes formula with respect to time. As we remember,
-          $$
-          P(A \cap B) = P(A \vert B) P(B)
-          $$
-          and 
-          $$
-          P(B \cap A) = P(B \vert A) P(A)
-          $$
-          By commutativity of $\cap$, we have
-          $$
-          P(A \vert B) = \frac{P(A \cap B)}{P(B)}.
-          $$
-          </p>
-          <p>
-          A <i>probability space</i> is a triple $(\Omega, \mathcal{F}, P)$, where $\Omega$ is the sample space, $\mathcal{F}$ is a $\sigma$-algebra of events, and $P$ is the probability measure.
-          In order to extend it to change with time, we use notation $(\Omega_t, \mathcal{F}_t, P_t)$.
-          Suppose $P_1(\Omega_1) = 1$, $\epsilon \not \in \Omega_1$, but $\epsilon \in \Omega_2$ and $P_1(\{\epsilon\}) > 0$. Then, $P_1$ would "overflow" on $\Omega_2$ and, so, needs to be "reweighted".
-          </p>
-          <p>
-          Now, instead of events $A$ and $B$, we consider their time dependent version $A(t)$ and $B(t)$. We must have
-          $$
-          P_t(A(t) \vert B(t)) = \frac{P_t(A(t) \cap B(t))}{P_t(B(t))}.
-          $$
-          </p>
-          
-          <h4>An example</h4>
-          
-          <p>
-          Suppose that $t \in [0, 1].$ Let the event $A(t) = [1 - t, 1]$ and $B(t)$ the interval $[0, t]$. Also, let the probability of  intersection event $P(A(t) \cap B(t))$ be $\max(0, 2 \times (t - 0.5))).$ Now, as time passes from $t = 0$ to $t = 1$, the Bayesian probability evolves as follows:
-          <center>
-          <img src="TimeDependentBayes.png" width="800px" height="450px"/>
-          </center>
-          </p>
-          
-          <p>
-          The link to the source code is <a href="https://gist.github.com/coderodde/7300fcafd69f3ce1f97c2a86600c03ac">here</a>.
-          </p>
-        </article>
-        
-        <a href="#nangles"><h2 id="nangles">Calculating the sums of interior and exterior angles of $n$-polygons</h2></a>
-        <article>
-        <p>
-        This time, we will calculate the sums of <i>interior</i> angles (represented by the blue arcs in the <a href="#fig1">Figure 1</a>) and <i>exterior</i> angles (represented by the orange arcs in the aforementioned figure) of a given $n$-polygon. The sum of interior angles of $n$-polygons will be denoted by $I_n$, and the sum of exterior angles by $E_n$.
-        
-        <figure style="text-align: center;">
-            <img id="fig1" src="5polygon.svg" alt="An irregular pentagon"/>
-            <figcaption>
-                <b>Figure 1.</b> An irregular pentagon.
-            </figcaption>
-        </figure>
-        </p>
-        
-        <p>
-        Now, we need to prove that the sum of all inner angles in a triangle ($I_3$) is 180&deg;.
-        
-        <figure style="text-align: center;">
-            <img id="fig2" src="triangle_proof.svg" alt="A visual proof that the sum of all inner angles in a triangle is 180 degrees."/>
-            <figcaption>
-                <b>Figure 2.</b> A visual proof that the sum of inner angles in a triangle is 180&deg;.
-            </figcaption>
-        </figure>
-        </p>
-        
-        <p>
-        At this point, we claim that
-        $$
-        I_n = 180^\circ (n - 2).
-        $$
-        The base case, $I_3 = 180^\circ$, was visually proved in <a href="#fig2">Figure 2.</a> What comes to induction hypothesis, assume that for some integer $k \geq 3$, the sum of the interior angles of every simple $k$-polygon is
-        $$
-        I_k = 180^\circ (k - 2).
-        $$
-        Finally, by inductive step from $k$ to $k + 1$, we consider an arbitrary $(k + 1)$-polygon. Draw an internal diagonal that partitions the polygon into a $k$-polygon and a triangle.
-        </p>
-        <p>
-        The diagonal splits two interior angles without changing their combined magnitude. Therefore, the sum of the interior angles of the original polygon equals the sum of the interior angles of the two resulting polygons.
-        </p>
-        <p>
-        By the induction hypothesis,
-        \begin{aligned}
-        I_{k + 1} &= I_k + I_3 \\
-                  &= 180^\circ (k - 2) + 180^\circ \\
-                  &= 180^\circ (k - 1) \\
-                  &= 180^\circ ((k + 1) - 2).
-        \end{aligned}
-        Thus, the inductive step holds.
-        </p>
-        
-        <p>
-        What comes to the sum of exterior angles of an $n$-polygon, we can express it using $I_n$:
-        \begin{aligned}
-        E_n &= 360^\circ n - I_n \\
-            &= 360^\circ n - (180^\circ n - 360^\circ) \\
-            &= 180^\circ n + 360^\circ. \\
-            &= 180^\circ (n + 2).
-        \end{aligned}
-        </p>
-        </article>
     </body>
 </html>
     

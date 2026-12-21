@@ -18,11 +18,11 @@
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
     </head>
     <body>
-        <h2>An example of Gauss's divergence theorem in two dimensions</h2>
+        <h2 style="text-align: center;">An example of Gauss's divergence theorem in two dimensions</h2>
         <article>
         
         <p>
-        In this post, we will show <i><b>Gauss's divergence theorem</b></i> in two dimensions. Let the vector field 
+        In this post, we will show an example of <i><b>Gauss's divergence theorem</b></i> in two dimensions. Let the vector field 
         $$
         \vec{\mathbf{F}}(x, y) = \begin{bmatrix}
             P(x, y) \\
@@ -37,7 +37,7 @@
         $$
         \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA = \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds,
         $$
-        where $A \subseteq \mathbb{R}^2$ is a bounded region with a piecewise smooth boundary $\partial A$. Here, we set $A = [0, 1]^2$ (a unit square in the first quadrant). $\vec{\mathbf{n}}$ is the outward-pointing unit normal vector and $ds$ is the differential arc length. $\vec{\mathbf{F}}$ is continuously differentiable on an open neighborhood of $A$.
+        where $A \subseteq \mathbb{R}^2$ is a bounded region with a piecewise smooth boundary $\partial A$. $\vec{\mathbf{n}}$ is the outward-pointing unit normal vector and $ds$ is the differential arc length. $\vec{\mathbf{F}}$ is continuously differentiable on an open neighborhood of $A$. Here, we set $A = [0, 1]^2$ (a unit square in the first quadrant). 
         </p>
         
         <p>
@@ -52,7 +52,7 @@
         Finally, we have
         $$
         \begin{aligned}
-            \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA &= \iint_{[0, 1]^2} (y^2 + x^2) dx\, dy \\
+            \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA &= \iint_{[0, 1]^2} (y^2 + x^2) \, dx\, dy \\
             &= \int_0^1 \Bigg[ \int_0^1 (y^2 + x^2) \, dx \Bigg] \, dy \\
             &= \int_0^1 \Bigg[ y^2 x  + \frac{x^3}{3} \Bigg]_{x = 0}^{x = 1} dy \\
             &= \int_0^1 \Bigg( y^2 + \frac{1}{3} \Bigg) \, dy \\
@@ -68,15 +68,15 @@
         \oint_{\partial A} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}} \, ds.
         $$
         Let us split the boundary of $A$ into four unit square sides $C_1 \cup  C_2 \cup C_3 \cup C_4 = \partial A$.
+        </p>
         <figure style="text-align: center;">
             <img id="fig_gauss1" width="500px" height="500px" src="unit-square-with-normals.svg" alt="The boundary of the unit square in the first quadrant."/>
             
             <figcaption>
-                <b>Figure 1.</b> The boundary of the unit square in the first quandrant.
+                <b>Figure 1.</b> The boundary of the unit square in the first quadrant.
             </figcaption>
         </figure>
         
-        </p>
         <p>
         We now need to calculate the sum
         $$
@@ -168,7 +168,7 @@
         &= t^2.
         \end{aligned}
         $$
-        As we can see, the flux integral over $C_2$ equals the flux integral over $C_1$ since both the integrand and the integration range are identical, and, thus, 
+        As we can see, the flux integral over $C_2$ equals the flux integral over $C_1$ since both the integrands and the integration ranges are identical, and, thus, 
         $$
         \sum_{i = 1}^2 \int_{C_i} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_i \, ds = \frac{2}{3}.
         $$
@@ -177,7 +177,7 @@
         \int_{C_3} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_3 \, ds = \int_{C_4} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_4 \, ds = 0. 
         $$
         </p>
-        Next, we proceed to proving 
+        Next, we proceed to prove 
         $$
         \int_{C_3} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_3 \, ds = 0.
         $$
@@ -203,31 +203,51 @@
         $$
         \int_{C_3} \vec{\mathbf{F}}(\vec{\mathbf{r}}_3(t)) \cdot \vec{\mathbf{n}}_3 \, ds = 0.
         $$
-        Finally, we conclude the post with flux integration over $C_4 = \{ (0, y) \colon y \in [0, 1] \},$ which is parameterized by
+        Finally, we conclude the post with the flux integration over $C_4 = \{ (0, y) \colon y \in [0, 1] \},$ which is parameterized by
         $$
         \vec{\mathbf{r}}_4(t) = \begin{bmatrix}
             0 \\
             t
         \end{bmatrix}.
         $$
-        The above parameterization has a derivative
-        $$
-        \vec{\mathbf{r}}_4^\prime(t) = 
-        \begin{bmatrix}
-            0 \\
-            1
-        \end{bmatrix}.
-        $$
-        Now, let plug in the parameterization to the vector field:
+        Now, let us substitute the parameterization into the vector field:
         $$
         \vec{\mathbf{F}}(\vec{\mathbf{r}}_4(t)) = \vec{\mathbf{F}}(0, t) = \begin{bmatrix} 0 \cdot t^2 \\ 0^2 \cdot t    
-        \end{bmatrix} = \vec{0},
+        \end{bmatrix} = \vec{\mathbf{0}},
         $$
         which implies that also  
         $$
-        \int_{C_4} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_4, \, ds = \vec{\mathbf{0}}
+        \int_{C_4} \vec{\mathbf{F}} \cdot \vec{\mathbf{n}}_4 \, ds = 0.
         $$
-        and, so, the above completes the example.
+        This completes the example.
+        </p>
+        <p>
+        Combining the four flux integrals, we obtain
+        $$
+        \begin{aligned}
+            \oint_{\partial A} \vec{\mathbf{F}}
+            \cdot \vec{\mathbf{n}} \, ds
+            &= \sum_{i=1}^4
+               \int_{C_i} \vec{\mathbf{F}}
+               \cdot \vec{\mathbf{n}}_i \, ds \\
+            &= \frac{1}{3} + \frac{1}{3} + 0 + 0 \\
+            &= \frac{2}{3}.
+        \end{aligned}
+        $$
+        Consequently,
+        $$
+        \boxed{
+            \iint_A \nabla \cdot \vec{\mathbf{F}} \, dA
+            =
+            \oint_{\partial A} \vec{\mathbf{F}}
+            \cdot \vec{\mathbf{n}} \, ds
+            =
+            \frac{2}{3}
+        }.
+        $$
+        This verifies Gauss's divergence theorem for the given
+        vector field and region.
+        </p>
         </article>
     </body>
 </html>
