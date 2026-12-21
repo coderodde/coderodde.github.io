@@ -1,0 +1,81 @@
+<html>
+    <head>
+        <title>coderodde - weblog</title>
+        <link rel="stylesheet" href="style.css">
+        <script>
+        window.MathJax = {
+            loader: {
+                load: ["[tex]/ams"]
+            },
+            tex: {
+                packages: {"[+]": ["ams"]},
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+        </script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+    </head>
+    <body>
+        <h2>Calculating the sums of interior and exterior angles of $n$-polygons</h2>
+        <article>
+        <p>
+        This time, we will calculate the sums of <i>interior</i> angles (represented by the blue arcs in the <a href="#fig1">Figure 1</a>) and <i>exterior</i> angles (represented by the orange arcs in the aforementioned figure) of a given $n$-polygon. The sum of interior angles of $n$-polygons will be denoted by $I_n$, and the sum of exterior angles by $E_n$.
+        
+        <figure style="text-align: center;">
+            <img id="fig1" src="5polygon.svg" alt="An irregular pentagon"/>
+            <figcaption>
+                <b>Figure 1.</b> An irregular pentagon.
+            </figcaption>
+        </figure>
+        </p>
+        
+        <p>
+        Now, we need to prove that the sum of all inner angles in a triangle ($I_3$) is 180&deg;.
+        
+        <figure style="text-align: center;">
+            <img id="fig2" src="triangle_proof.svg" alt="A visual proof that the sum of all inner angles in a triangle is 180 degrees."/>
+            <figcaption>
+                <b>Figure 2.</b> A visual proof that the sum of inner angles in a triangle is 180&deg;.
+            </figcaption>
+        </figure>
+        </p>
+        
+        <p>
+        At this point, we claim that
+        $$
+        I_n = 180^\circ (n - 2).
+        $$
+        The base case, $I_3 = 180^\circ$, was visually proved in <a href="#fig2">Figure 2.</a> What comes to induction hypothesis, assume that for some integer $k \geq 3$, the sum of the interior angles of every simple $k$-polygon is
+        $$
+        I_k = 180^\circ (k - 2).
+        $$
+        Finally, by inductive step from $k$ to $k + 1$, we consider an arbitrary $(k + 1)$-polygon. Draw an internal diagonal that partitions the polygon into a $k$-polygon and a triangle.
+        </p>
+        <p>
+        The diagonal splits two interior angles without changing their combined magnitude. Therefore, the sum of the interior angles of the original polygon equals the sum of the interior angles of the two resulting polygons.
+        </p>
+        <p>
+        By the induction hypothesis,
+        \begin{aligned}
+        I_{k + 1} &= I_k + I_3 \\
+                  &= 180^\circ (k - 2) + 180^\circ \\
+                  &= 180^\circ (k - 1) \\
+                  &= 180^\circ ((k + 1) - 2).
+        \end{aligned}
+        Thus, the inductive step holds.
+        </p>
+        
+        <p>
+        What comes to the sum of exterior angles of an $n$-polygon, we can express it using $I_n$:
+        \begin{aligned}
+        E_n &= 360^\circ n - I_n \\
+            &= 360^\circ n - (180^\circ n - 360^\circ) \\
+            &= 180^\circ n + 360^\circ. \\
+            &= 180^\circ (n + 2).
+        \end{aligned}
+        </p>
+        </article>
+    </body>
+</html>
