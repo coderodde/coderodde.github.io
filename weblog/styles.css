@@ -1,0 +1,68 @@
+.MathJax {
+    font-size: 13pt;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+article {
+    font-family: "Times New Roman";
+    font-size: 16pt;
+    text-align: justify;
+}
+
+#ul-link-list {
+    list-style-type: none;
+}
+
+#main {
+    overflow-x: hidden; 
+    width: 900px;
+    margin: auto;
+}
+
+.lemma_name {
+    font-variant: small-caps;
+    font-weight: bold;
+}
+
+.exclude_from_lemma_name {
+    font-variant: normal;
+    font-weight: normal;
+}
+
+.lemma_claim {
+    font-weight: bold;
+    font-style: italic;
+}
+
+#browser_note {
+    width: 350px;
+    border: 2px solid black;
+    background-color: #ff5555;
+    padding: 5px;
+    margin: auto;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.sc {
+    font-variant: small-caps;
+}
+
+#main {
+    overflow-x: scroll;
+}
+
+.my_italics {
+    font-style: italic;
+}
+
+.figure_style {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
