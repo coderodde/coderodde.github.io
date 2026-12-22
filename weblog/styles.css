@@ -16,6 +16,12 @@ article {
 
 #ul-link-list {
     list-style-type: none;
+    display: inline-block;
+    text-align: left;
+}
+
+#ul-link-list h2 {
+    text-align: left;
 }
 
 #main {

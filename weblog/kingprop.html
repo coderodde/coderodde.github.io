@@ -1,0 +1,46 @@
+<html>
+    <head>
+        <title>coderodde - weblog</title>
+        <link rel="stylesheet" href="style.css">
+        <script>
+        window.MathJax = {
+            loader: {
+                load: ["[tex]/ams"]
+            },
+            tex: {
+                packages: {"[+]": ["ams"]},
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+        </script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+    </head>
+    <body>
+        <h2 style="text-align: center;">Proving King's property in integral calculus</h2>
+        <article>
+          <p>
+          In this post, we will prove the King's property:
+          $$
+          \int_a^b f(x) \; \mathrm{d}x = \int_a^b f(a + b - x) \; \mathrm{d}x. 
+          $$
+          First, we need substitution $u = u(x) = a + b - x$, which is equivalent to $x = a + b - u$. Now,
+          $$
+          \frac{\mathrm{d}x}{\mathrm{d}u} = \frac{\mathrm{d}}{\mathrm{d}u} (a + b - u) = -1,
+          $$
+          and so $\mathrm{d}x = -\mathrm{d}u$. Next, we have
+          $$
+          \begin{aligned}
+          \int_a^b f(a + b - x) \; \mathrm{d}x &= \int_{u(a)}^{u(b)} f(u) \; (-\mathrm{d}u) \\
+                                               &= -\int_{a + b - a}^{a + b - b} f(u) \; \mathrm{d}u \\
+                                               &= -\int_b^a f(u) \; \mathrm{d}u \\
+                                               &= \int_a^b f(u) \; \mathrm{d}u \\
+                                               &= \int_a^b f(x) \; \mathrm{d}x,
+          \end{aligned}
+          $$
+          which concludes the property.
+          </p>
+        </article>
+    </body>
+</html>
