@@ -22,6 +22,8 @@
                 
                 <div align="center">
                     <ul id="ul-link-list">
+                        <li><h2><a href="riemann-sums.html">Riemann sums for proving an integral identity</a></h2></li>
+                        <li><h2><a href="swing-duration.html">Duration of a swing</a></h2></li>
                         <li><h2><a href="angle-function.html">A swinging oscillator system</a></h2></li>
                         <li><h2><a href="minord.html">Minor derivation exercise</a></h2></li>
                         <li><h2><a href="kingprop.html">Proving King's property in integral calculus</a></h2></li>
@@ -805,87 +807,5 @@ E_{rotational} &= \int_0^{2\pi} \int_0^R \mathrm{d}E \\
                &= \frac{1}{2}I\omega^2.
             \end{aligned}
         </article>
-        
-        <a href="#riemann_sums" id="riemann_sums"><h2>Riemann sums for proving an integral identity</h2></a>
-        <article>
-            <p> 
-            In this post, we wish to show that $$\int_a^b \int_c^d f(x)g(y) \, \mathrm{d}y \, \mathrm{d}x = \Bigg( \int_a^b f(x) \, \mathrm{d}x \Bigg) \Bigg( \int_c^d g(y) \, \mathrm{d}y \Bigg).$$ 
-            To this end, it follows straight from the linearity of integrals. However, if we are not convinced, we can prove it via Riemann sums:
-            \begin{aligned}
-                \int_a^b \int_c^d f(x)g(y) \, \mathrm{d}y \, \mathrm{d}x &= \lim_{\Delta x \to 0+} \lim_{\Delta y \to 0+} \sum_{i = 0}^{\Big\lceil \frac{b - a}{\Delta x} \Big\rceil} \sum_{j = 0}^{\Big\lceil \frac{d - c}{\Delta y} \Big\rceil} f(a + i \Delta x) g(c + j \Delta y) \Delta x \Delta y \\
-                                                                         &= \Bigg( \lim_{\Delta x \to 0+} \sum_{i = 0}^{\Big\lceil \frac{b - a}{\Delta x} \Big\rceil}  f(a + i \Delta x) \Delta x \Bigg) \Bigg( \lim_{\Delta y \to 0+} \sum_{j = 0}^{\Big\lceil \frac{d - c}{\Delta y} \Big\rceil} g(c + j \Delta y) \Delta y \Bigg) \\
-                                                                         &= \Bigg( \int_a^b f(x) \, \mathrm{d}x \Bigg) \Bigg( \int_c^d g(y) \, \mathrm{d}y \Bigg),
-            \end{aligned}
-            which concludes the proof.
-        </article>
-        
-        <a href="#swing_duration" id="swing_duration"><h2>Duration of a swing</h2></a>
-        <article>
-            <p>
-            In this post, we will calculate the swing duration of an object fastened to a pole above it. We start from the following figure:
-            <p style="text-align: center;"><img src="SwingingObject.png" style="overflow: hidden;"/></p>
-            <p style="text-align: justify;">
-            
-Let $\theta_{\max}$ be the maximum angle. Let the radius be given: $r > 0$. 
-
-Now we know that the total energy equals the maximum potential energy, which is attained when the angle $\theta$ is either $-\theta_{\max}$ or $\theta_{\max}$. Next, the potential energy at the angle of $\theta \in (-\theta_\max, \theta_\max)$ is
-
-$$
-\begin{aligned}
-E_p^{\theta} &= mgh = mg(r - r\cos \theta) \\
-             &= mgr(1 - \cos \theta).
-\end{aligned}
-$$
-Now, the kinetic energy at the angle $\theta$ is given by 
-$$
-\begin{aligned}
-E_k^{\theta} &= E_{p,total} - E_p^\theta \\
-             &= mgr(1 - \cos \theta_{\max}) - mgr (1 - \cos \theta) \\
-             &= mgr(1 - \cos \theta_{\max} - 1 + \cos \theta) \\
-             &= mgr(\cos \theta - \cos \theta_{\max}) \\
-             &= \frac{1}{2} mv^2.
-\end{aligned}
-$$
-From above, we have that
-$$
-gr(\cos \theta - \cos \theta_{\max}) = \frac{1}{2} v^2,
-$$
-which is identical with
-$$
-v = \sqrt{2gr(\cos \theta - \cos \theta_{\max})}.
-$$
-Next, we must have 
-$$
-\mathrm{d}s = v \mathrm{d}t,
-$$
-where $\mathrm{d}s = r \mathrm{d}\theta$, and so
-$$
-\begin{aligned}
-\mathrm{d}t &= \frac{\mathrm{d}s}{v} \\
-            &= \frac{r\mathrm{d}\theta}{\sqrt{2gr(\cos \theta - \cos \theta_\max)}} \\
-            &= \frac{\sqrt{r}\mathrm{d}\theta}{\sqrt{2g(\cos \theta - \cos \theta_\max)}}.
-\end{aligned}
-$$
-Finally, 
-$$
-\begin{aligned}
-T &= \int_{-a}^a \frac{\sqrt{r}\mathrm{d}\theta}{\sqrt{2g(\cos \theta - \cos \theta_\max)}} \\
-  &= \sqrt{\frac{r}{2g}} \int_{-a}^a \frac{\mathrm{d}\theta}{\sqrt{\cos \theta - \cos a}} \\
-  &\overset{(1)}{=} \sqrt{\frac{r}{2g}} \Bigg[ \frac{2F\Big( \frac{\theta}{2} \Big| \csc^2\Big( \frac{a}{2}\Big) \Big)}{\sqrt{1 - \cos a}}\Bigg]_{\theta = -a}^{\theta = a} \\
-  &= \sqrt{\frac{r}{2g}} \Bigg[ \frac{2F\Big( \frac{a}{2} \Big| \csc^2\Big( \frac{a}{2}\Big) \Big)}{\sqrt{1 - \cos a}}\Bigg] - \sqrt{\frac{r}{2g}} \Bigg[ \frac{2F\Big( -\frac{a}{2} \Big| \csc^2\Big( \frac{a}{2}\Big) \Big)}{\sqrt{1 - \cos a}} \Bigg] \\
-  &\overset{(2)}{=} \sqrt{\frac{r}{2g}} \frac{4F\Big( \frac{a}{2} \Big| \csc^2\Big( \frac{a}{2} \Big) \Big)}{\sqrt{1 - \cos a}},
-\end{aligned}
-$$
-where $a = \theta_\max \in (0, \pi / 2)$. Above we relied on the following WolframAlpha search results:
-<ul>
-    <li>(1) <a href="https://www.wolframalpha.com/input?i=int+1%2Fsqrt%28cos+x+-+cos+a%29">Equation 1,</a></li>
-    <li>(2) <a href="https://www.wolframalpha.com/input?i=2+*+EllipticF%5Bx%2F2%2C+csc%5E2%28x%2F2%29%5D+%2F+sqrt%281+-+cos+x%29+-+2+*+EllipticF%5B-x%2F2%2C+csc%5E2%28x%2F2%29%5D+%2F+sqrt%281+-+cos+x%29">Equation 2.</a></li>
-</ul>
-            </p>
-        </article>
-        
-        
-        
     </body>
 </html>
-    
