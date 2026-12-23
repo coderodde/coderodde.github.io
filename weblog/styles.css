@@ -1,16 +1,38 @@
+html, body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body {
+    display: block !important;
+    font-family: "Times New Roman", serif;
+}
+
 .MathJax {
     font-size: 13pt;
 }
 
-h1, h2 {
+#main {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    float: none !important;
+    transform: none !important;
+
+    width: 900px;
+    max-width: 100%;
+    margin: 0 auto !important;
+    padding: 0 20px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+h1, h2, h3, h4 {
     text-align: center;
 }
 
 article {
-    font-family: "Times New Roman";
-    
-    max-width: 1000px;
-    margin: 0 auto;
     text-align: justify;
 }
 
@@ -18,17 +40,11 @@ article {
     list-style-type: none;
     display: inline-block;
     text-align: left;
+    padding: 0;
 }
 
 #ul-link-list h2 {
     text-align: left;
-}
-
-#main {
-    overflow-x: hidden; 
-    width: 900px;
-    margin: auto;
-    
 }
 
 .lemma_name {
@@ -48,20 +64,19 @@ article {
 
 #browser_note {
     width: 350px;
+    max-width: 100%;
     border: 2px solid black;
     background-color: #ff5555;
     padding: 5px;
-    margin: auto;
+    margin: 0 auto;
     font-weight: bold;
     font-size: 10pt;
+    text-align: center;
+    box-sizing: border-box;
 }
 
 .sc {
     font-variant: small-caps;
-}
-
-#main {
-    overflow-x: scroll;
 }
 
 .my_italics {
@@ -74,4 +89,6 @@ article {
     margin-right: auto;
     padding-top: 40px;
     padding-bottom: 40px;
+    max-width: 100%;
+    height: auto;
 }
