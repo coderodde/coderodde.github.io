@@ -1,0 +1,84 @@
+ <html>
+    <head>
+        <title>coderodde - weblog</title>
+        <link rel="stylesheet" href="style.css">
+        <script>
+        window.MathJax = {
+            loader: {
+                load: ["[tex]/ams"]
+            },
+            tex: {
+                packages: {"[+]": ["ams"]},
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+        </script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+    </head>
+    <body>
+        <h2>Generating trigonometric identities from $f_q(x) = \sin^qx$</h2>
+        <article>   
+    <p>
+    In this post, we will take a look, what identities may be generated from a simple equation $f_q(x) = \sin^q x$, where $q \in \mathbb{R} \setminus
+    \{ 0 \}$. The idea is to, first, define the inverse function $f_q^{-1}$ and derivate it via direct derivation and via using the known identity
+$$
+    \frac{d}{dx} f_q^{-1}(x) \overset{(1)}{=} \frac{1}{f'_q(f_q^{-1}(x))},
+$$
+after which we compare the two results and cancel the common factors, possibly, leaving us with something of interest.
+
+        <p>
+        Let us begin with defining the inverse function of $f_q(x)$:
+        \[
+            \begin{aligned}
+                 y &= \sin^q x          \\
+            \sin x &= y^{1/q}           \\ 
+                 x &= \arcsin (y^{1/q}) \\
+            \end{aligned}
+        \]
+    Next, for convenience, we exchange the variables in the most recent identity:
+        \[
+            f_q^{-1}(x) = \arcsin (x^{1/q}).
+        \]
+        Derivating $f_q^{-1}(x)$ directly gives us:
+        \[
+            \begin{aligned}
+                \frac{d}{dx} f_q^{-1}(x) &= \frac{1}{\sqrt{1 - x^{2/q}}} \frac{d}{dx}(x^{1/q}) \\
+                                         &= \frac{1}{\sqrt{1 - x^{2/q}}} \frac{x^{1/q}}{qx}    \\
+                                         &= \frac{1}{qx^{1 - 1/q}\sqrt{1 - x^{2/q}}}.          \\
+            \end{aligned}
+        \]
+        Now, we need the derivative of $f_q(x)$:
+        $$
+            f'_q(x) = q \sin^{q - 1} x \cos x. 
+        $$
+        What comes to the identity (1), it yields
+        \[
+            \begin{aligned}
+                \frac{d}{dx} f_q^{-1}(x) &= \frac{1}{f'_q(\arcsin(x^{1/q}))} \\
+                                         &= \frac{1}{q \sin^{q - 1} (\arcsin(x^{1/q})) \cos (\arcsin(x^{1/q}))} \\
+                                         &= \frac{1}{q x^{1 - 1/q} \cos (\arcsin(x^{1/q}))}.
+            \end{aligned}
+        \]
+        Since 
+        $$
+            \frac{d}{dx} f_q^{-1}(x) = \frac{1}{f'_q(f_q^{-1}(x))},
+        $$
+        we must have
+        $$
+            \frac{1}{\underbrace{qx^{1 - 1/q}}_{\alpha}\sqrt{1 - x^{2/q}}} = \frac{1}{\underbrace{q x^{1 - 1/q}}_{\alpha} \cos (\arcsin(x^{1/q}))},
+        $$
+        which leads to the desired equation:
+        $$
+        I_q(x) = \cos(\arcsin(x^{1/q})) = \sqrt{1 - x^{2/q}}.
+        $$
+        Exchanging $1/q$ with $q$ in $I_q(x)$, we obtain
+        $$
+        \cos(\arcsin(x^{q})) = \sqrt{1 - x^{2q}}.
+        $$
+        Finally, since the domain of $\arcsin$ is $[-1, 1]$, it is safe to assume, that the domain of $I_q$ is $[-1, 1]$. Also, note that we disallowed the case $q = 0$, since it would yield a division by zero in the calculation, and the function $f_0(x) = \sin^0 x = 1$ does not have an inverse.
+
+    </article>        
+</body>
+</html>

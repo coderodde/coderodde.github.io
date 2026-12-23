@@ -1,0 +1,282 @@
+ <html>
+    <head>
+        <title>coderodde - weblog</title>
+        <link rel="stylesheet" href="style.css">
+        <script>
+        window.MathJax = {
+            loader: {
+                load: ["[tex]/ams"]
+            },
+            tex: {
+                packages: {"[+]": ["ams"]},
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+        </script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+    </head>
+    <body>
+        <h2>Richard E. Korf's bidirectional, iterative-deepening depth-first search pathfinding algorithm</h2>
+        <article>
+            <p>
+                In this post, I will briefly discuss a rather simple graph search technique <b>[1]</b> that turned out to be rather efficient on sparse, directed, unweighted graphs. 
+            Before that, I will review some terminology. 
+            
+            A directed, unweighted graph $G$ is an ordered pair $(V, A)$, where $V$ is the set of <i>nodes</i>, and $A \subseteq V \times V$ is the set of directed <i>arcs</i>. Given a graph $G = (V, A)$, we write more explicitly $A = A(G)$ and $V = V(G)$. 
+            
+            Given two terminal nodes $s, t \in V$, we wish to find a <i>shortest</i> $s,t$-path, or, in other words, 
+                a path that connects the node $s$ to the node $t$ using minimum number of arcs. (Such a path may not be unique, yet it is fine to choose arbitrary one.)
+            
+            According to common jargon, $s$ is called a <i>source</i> node, and $t$ is called a <i>target</i> node.
+            
+            Also, if we are given an arc $a = (u, v)$, we call $u$ a <i>parent</i> of $v$, and $v$ a <i>child</i> of $u$. 
+              
+            </p>
+            
+            <p>
+            What comes to the actual algorithm in question, it utilizes iterative deepening in order to reduce memory consumption. 
+            
+            It first checks that the invocation is trivial (the source node is the target node), 
+                and if so, returns $\langle s \rangle = \langle t \rangle$. We need to handle that special trivial case since the actual algorithm cannot handle it properly, or, namely, it will result in a stack overflow. 
+                
+            Now, let $F_f^k$ be the set of nodes in $G$ that are reachable from $s$ in $k$ hops following the directions of the arcs.
+            Let also $F_b^k$ be the set of nodes in $G$ that are reachable from $t$ in $k$ hops following the opposite directions of the arcs.
+            
+            Formally, the algorithm computes $F_f^k$ and $F_b^k$ for $k = 0, 1, \dots$ until $F_f^k$ intersects $F_b^k$ for some $k$ and returns a &quot;meeting node&quot; $\mu$ for which $\mu \in F_f^k \cap F_b^k$.
+             
+            After finding such a meeting node, the shortest path is reconstructed by recursively finding the shortest $s, 
+                \mu$-path and appending the node stack of the backward search process. 
+                
+                Otherwise, if the meeting node is not found, $k$ is incremented, and the search repeats once again. 
+            There is, however, a catch. 
+            Suppose we are given a simple graph $V = \{s, u_1, u_2, t\}, A = \{ (s, u_1), (u_1, u_2), (u_2, t) \}$ and it is searched for a shortest $s,t$-path.
+    
+            Now, the search procedure currently under discussion will return with no path, 
+                and that happens because the forward and backward search frontiers, $F_f^k$ and $F_b^k$, respectively, 
+                go &quot;through&quot; each other:
+                
+            For $k = 1$, $F_f^k = \{ u_1 \}$ and $F_b^k = \{ u_2 \}$, and if $k = 2$, $F_f^k = \{ u_2 \}$ and $F_b^k = \{ u_1 \}$,
+                and so, the search frontiers are not able to 
+            agree on a meeting node. In order to remedy this, for each turn of the backward search, 
+            we run it twice:
+                once for $k$ hops, and if that does not produce a meeting node $\mu$, once for $k + 1$ hops. Or, in another words, for each $k$ in forward direction, two backward searches are conducted: $F_b^k$ and $F_b^{k + 1}$.
+            However, if there is no $s,t$-path ($s$ belongs to a strongly connected component $S$ and $t$ to a strongly connected component $T$ such that there is no arc leaving $S$ and entering $T$), the naïve algorithm will either keep trying to make progress without making any (get stuck), or (at best) 
+            if there is a directed cycle reachable from $s$ traversing the arcs in their natural direction, or from $t$ traversing the arcs in their reversed direction, it will recur indefinitely untill exhausting the stack.
+            </p>
+            
+            <p>
+            As it became evident, BIDDFS is also bidirectional, so we need to to discuss shortly the benefits of such an arrangement. 
+            Suppose that the average out-degree is $d$ and the shortest path consists of $N$ arcs. Now the total work done by unidirectional breadth-first search
+            is roughly
+            \[
+            W_1 = \sum_{i=0}^N d_i = \Theta(d^N),
+            \]
+            </p>
+            <p>where $N$ is the number of arcs on the shortest path, and $d$ is the average out-degree. Of course, 
+            the above expression requires little variance in nodes' out-degrees. 
+                If, however, we denote the average out-degree by $d_o$ and average in-degree by $d_i$,
+            the work done by bidirectional breadth-first search is
+            \[
+            W_2 = \sum_{j=0}^{N/2} d_i^j + \sum_{j=0}^{N/2} d_o^j.
+            \]
+            Now, if we set $d_i = d_o = d$, the speedup is roughly
+            \begin{aligned}
+            \frac{W_1}{W_2} = \frac{\sum_{j = 0}^N d^j}{2 \sum_{j = 0}^{N / 2} d^j}
+                            = \frac{\frac{1 - d^{N + 1}}{1 - d}}{2 \frac{1 - d^{N / 2 + 1}}{1 - d}}
+                            = \frac{1 - d^{N + 1}}{2 (1 - d^{N / 2 + 1})}
+                            =\frac{d^{N + 1} - 1}{2(d^{N / 2 + 1} - 1)}
+                            \approx \frac{d^{N + 1}}{2d^{N / 2 + 1}}
+                            = \frac{d^{N / 2}}{2}
+                            = \Theta(d^{N/2}),
+            \end{aligned}
+            </p>
+            which implies exponential speedup in shortest path length.
+            
+            <p align="center">
+                <img src="BDFID.png" width="400px"/>
+            </p>
+            
+            <p>
+                The figures <b>1 (A)</b> and <b>1 (B)</b> demonstrate how the two search spaces go "through" each other, and the figure <b>1 (C)</b> shows how to address that issue.
+            </p>
+            
+            <p>
+                Before we proceed to pseudocode, we have to review some notational conventions.
+                Given a graph $G$, the set of all children of a node $u \in V(G)$ is written as 
+                ${\rm C{\small HILDREN}}(G, u) = \{ v \in V(G) \; \colon \; (u, v) \in A(G)\}$. Also, the set of all parents of a node 
+                $u$ is written as ${\rm P{\small ARENTS}}(G, u) = \{v \in V(G) \; \colon \; (v, u) \in A(G)\}$. The algorithm 2 reconstructs the 
+                shortest path by recursively searching the shortest $s,\mu$-path from the source node
+                and to the meeting node $\mu$, appends the $B$-path to the resulting path and returns the
+                concatenation. The algorithm 3 is the forward search routine that colors all the nodes
+                exactly $\Delta$ hops away from the source. Note that it may color the nodes 
+                less than $\Delta$ hops away, since it may &quot;make a turn&quot; and proceed towards
+                closer nodes. It is, however, sufficient for us that the routine does not reach the nodes
+                farther than $\Delta$ hops away. The algorithm 4 makes a 
+                depth-first search backwards along opposite direction (from child to parent). When
+                the node $\mu$ for which $\mu \in F_b^k \cap F_f^k$ or $\mu \in F_f^k \cap F_b^{k + 1}$, the search is over and the shortest path
+                is reconstructed via algorithm 2. 
+                
+                If the algorithm may not agree on the middle node $\mu$, the parameter $\Delta$ (the search depth) is incremented and the procedure is repeated.
+            </p>
+            
+            <p>
+            Now, we need to discuss a way for resolving the termination bug that appears when there is no path from the source node $s$ and the target node $t$. In order to circumvent the issue, we keep two (hash) sets in the algorithm 1: $V_f$ for the visited set of the forward search, and $V_b$ for the visited set of the backward search. Also, we need two unsigned integers, $l_f$ and $l_b$. $l_f$ caches the number of nodes that were visited by the forward search at the previous iteration, and $l_b$ caches, analogously, the number of nodes that were visited by the backward search. If at some occasion we have $l_f = \vert V_f \vert$ (line 7), we know that the forward search was not able to make any progress, and we know, therefore, that $t$ is not reachable, and halt the search returning a sentinel for a missing path. The same applies for the relationship between $l_b$ and $V_b$, (line 17). However, note that we cannot check whether $l_b = ´V_b$ after both invocations of $\mathbf{\mathrm{D}\scriptstyle\mathrm{EPTH{-}}\mathrm{L}\scriptstyle\mathrm{IMITED{-}}}\mathbf{\mathrm{S}\scriptstyle\mathrm{EARCH{-}}}\mathbf{\mathrm{B}\scriptstyle\mathrm{ACKWARD}}$ since that would lead to premature termination. For the sake of example, suppose $\Delta$ is fixed to $\Delta^\prime$. Now, the main algorithm will check for $\vert V_b \vert = l_b$ after the first invocation of algorithm 4, and after that check it after the second call to the algorithm 4 for the depth $\Delta^\prime + 1$. If the second run of the algorithm 4 did no produce an improvement, everything is in order and we can terminate. However, when $\Delta$ increases to $\Delta + 1$, the very first check will catch the equality $l_b = \vert V_b \vert$ and exit primaturely.
+            </p>
+            <p>
+            Finally, we discuss our option for calling the same search algorithm in order to compute the shortest path prefix via algorithm 2. Note that the running time of BIDDFS is
+            $$\mathcal{O}\Bigg(\sqrt{b^N}\Bigg) = \mathcal{O}\Bigg(b^{N / 2}\Bigg).$$
+            Now, in order to compute the shortest path prefix, we run it in 
+            $\mathcal{O}(b^{N / 4})$, and then we do $\mathcal{O}(b^{N / 8})$ worth effor, and so on. In total, the running time of BIDDFS is 
+            $$\mathcal{O}\Bigg( \sum_{i = 1}^{\lceil N / 2 \rceil} b^i \Bigg),$$
+            which is still $\mathcal{O}(b^{N / 2})$. Now, we are ready to proceed to the pseudocode.
+            </p>
+            
+            <a href="#biddfs_pseudocode" id="biddfs_pseudocode"><h3 id="biddfs_pseudocode">Pseudocode</h3></a>
+            
+            <p>
+                <alg-algorithm header="Algorithm 1 Find-Shortest-Path($G, s, t$)"
+                               comment="The main search routine"
+                               algorithm-upper-header-class="upper_header_bar"
+                               algorithm-lower-header-class="lower_header_bar"
+                               algorithm-footer-class="footer_bar">
+                    <alg-if condition="$s = t$">
+                        <alg-return>$\langle s \rangle$</alg-return>
+                    </alg-if>
+                    
+                    <alg-step>$(B, F, V_f, V_b) := (\textbf{empty stack}, \emptyset, \emptyset, \emptyset)$</alg-step>
+                    <alg-step>$(\Delta, l_f, l_b) := (0, 0, 0)$</alg-step>
+                   
+                    <alg-forever>
+                        <alg-step>$(F, V_f) := (\emptyset, \emptyset)$</alg-step>
+                        <alg-step>Depth-Limited-Search-Forward$(G, s, \Delta, F, V_f)$</alg-step>
+                        
+                        <alg-if condition="$\vert V_f \vert = l_f$">
+                            <alg-return>$\Nil$</alg-return>
+                        </alg-if>
+                        
+                        <alg-step>$(l_f, V_b) := (\vert V_f \vert, \emptyset)$</alg-step>
+                        <alg-step>$\mu := $Depth-Limited-Search-Backward$(G, t, \Delta, F, V_b)$</alg-step>
+                        
+                        <alg-if condition="$\mu \neq \Nil$">
+                            <alg-return>Build-Path$(G, s, \mu, B)$</alg-return>
+                        </alg-if>
+                        
+                        <alg-step>$V_b := \emptyset$</alg-step>
+                        <alg-step>$\mu := $Depth-Limited-Search-Backward$(G, t, \Delta + 1, F, V_b)$</alg-step>
+                        
+                        <alg-if condition="$\mu \neq \Nil$">
+                            <alg-return>Build-Path$(G, s, \mu, B)$</alg-return>
+                        </alg-if>
+                        
+                        <alg-if condition="$\vert B_b \vert = l_b$">
+                          <alg-return>$\Nil$</alg-return>
+                        </alg-if>
+                        
+                        <alg-step>$(l_b, \Delta) := (\vert V_b \vert, \Delta + 1)$</alg-step>
+                    </alg-forever>
+                </alg-algorithm>
+            </p>
+            
+            <p>
+                <alg-algorithm header="Algorithm 2 Build-Path($s, \mu, B, G$)"
+                               algorithm-upper-header-class="upper_header_bar"
+                               algorithm-lower-header-class="lower_header_bar"
+                               algorithm-footer-class="footer_bar">
+                    <alg-step>$\pi :=$ Find-Shortest-Path$(G, s, \mu)$</alg-step>
+                    <alg-step>Pop$(B)$</alg-step>
+                    <alg-return comment="Concatenate $B$ starting from the topmost element.">$\pi \circ B$</alg-return>
+                </alg-algorithm>
+            </p>
+            
+            <p>
+                <alg-algorithm header="Algorithm 3 Depth-Limited-Search-Forward$(G, u, \Delta, F, V)$"
+                               algorithm-upper-header-class="upper_header_bar"
+                               algorithm-lower-header-class="lower_header_bar"
+                               algorithm-footer-class="footer_bar">
+                               
+                    <alg-if condition="$u \in V$">
+                        <alg-return></alg-return>
+                    </alg-if>
+                    
+                    <alg-step>$V := V \cup \{u\}$</alg-step>
+                    
+                    <alg-if condition="$\Delta = 0$">
+                        <alg-step>$F := F \cup \{u\}$</alg-step>
+                        <alg-return></alg-return>
+                    </alg-if>
+                    
+                    <alg-foreach condition="$v \in $ Children$(G, u)$">
+                        <alg-step>Depth-Limited-Search-Forward$(G, v, \Delta - 1, F, V)$</alg-step>
+                    </alg-foreach>
+                </alg-algorithm>
+            </p>
+            
+            <p>
+                <alg-algorithm header="Algorithm 4 Depth-Limited-Search-Backward$(G, u, \Delta, B, F, V)$"
+                               algorithm-upper-header-class="upper_header_bar"
+                               algorithm-lower-header-class="lower_header_bar"
+                               algorithm-footer-class="footer_bar">
+                    <alg-if condition="$u \in V$">
+                        <alg-return>$\Nil$</alg-return>
+                    </alg-if>
+                               
+                    <alg-step>Push$(B, u)$</alg-step>
+                    
+                    <alg-if condition="$\Delta = 0$">
+                        <alg-if condition="$u \in F$">
+                            <alg-return>$u$</alg-return>
+                        </alg-if>
+                        <alg-step>Pop$(B)$</alg-step>
+                        <alg-return>$\Nil$</alg-return>
+                    </alg-if>
+                    
+                    <alg-step>$V := V \cup \{u\}$</alg-step>
+                    
+                    <alg-foreach condition="$v \in $Parents$(G, u)$">
+                        <alg-step>$\mu := $Depth-Limited-Search-Backward$(G, v, \Delta - 1, B, F, V)$</alg-step>
+                        <alg-if condition="$\mu \neq \Nil$">
+                            <alg-return>$\mu$</alg-return>
+                        </alg-if>
+                    </alg-foreach>
+                    
+                    <alg-step>Pop$(B)$</alg-step>
+                    <alg-return>$\Nil$</alg-return>
+                </alg-algorithm>
+            </p>
+            
+            <p>
+                The results are rather impressive. What comes to solving 15-puzzles, while iterative deepening A* dominates BID by a factor of three or so, on general graphs, BID 
+                is faster than iterative deepening depth-first search by an order of magnitude, and BID outperforms unidirectional breadth-first search by three orders
+                of magnitude. The following listing is a typical output of the benchmarking program:
+            </p>
+            
+            <p>
+            The Java implementation of the BIDDFS is in my <a href="https://github.com/coderodde/LibID/blob/master/src/main/java/io/github/coderodde/libid/impl/BidirectionalIterativeDeepeningDepthFirstSearch.java">GitHub repository</a>.
+            </p>
+            
+            <pre>
+                <code>
+*** 15-puzzle graph benchmark ***
+Seed = 1544375493597
+BreadthFirstSearch in 1050 milliseconds. Path length: 18
+IterativeDeepeningDepthFirstSearch in 36302 milliseconds. Path length: 18
+BidirectionalIterativeDeepeningDepthFirstSearch in 20 milliseconds. Path length: 18
+IterativeDeepeningAStar in 116 milliseconds. Path length: 18
+Algorithms agree: true
+
+*** General graph benchmark ***
+Seed = 1544375531134
+BidirectionalIterativeDeepeningDepthFirstSearch in 0 milliseconds. Path length: 5
+IterativeDeepeningDepthFirstSearch in 10 milliseconds. Path length: 5
+BreadthFirstSearch in 472 milliseconds. Path length: 5
+                </code>
+            </pre>
+            
+            <a href="#bdfid.references" id="bdfid.references"><h4 id="bdfid.references">8 References</h4></a>
+            <b>[1]</b> <a id="ref1" target="_blank" href="https://academiccommons.columbia.edu/doi/10.7916/D8BK1M9V/download">Korf, R. E., & Columbia University. (1985). Depth-first iterative-deepening: An optimal admissible tree search. New York: Department of Computer Science, Columbia University.</a> (Retrieved 2019-06-05.)
+        
+        </article>
+    </body>
+</html>
