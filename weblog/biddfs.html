@@ -2,6 +2,15 @@
     <head>
         <title>coderodde - weblog</title>
         <link rel="stylesheet" href="style.css">
+        
+
+        <link rel="stylesheet" type="text/css" href="algotype_my_config.css">
+        <script src="algotype_my.js" type="application/javascript"></script>
+        <script>
+                Algotype.ALGORITHM_STEP_COMMENT_TAG = "//";
+        
+        </script>
+        
         <script>
         window.MathJax = {
             loader: {
@@ -10,11 +19,20 @@
             tex: {
                 packages: {"[+]": ["ams"]},
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                macros: {
+                    And: "\\mathbf{and}",
+                    Or: "\\mathbf{or}",
+                    Not: "\\mathbf{not}",
+                    Is: "\\mathbf{is}",
+                    In: "\\mathbf{in}",
+                    Mapped: "\\mathbf{mapped}",
+                    Nil: "\\mathbf{nil}"
+                }
             }
         };
         </script>
-
+        
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
     </head>
     <body>
